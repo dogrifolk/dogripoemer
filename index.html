@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>डोगरी छंद्दर · Dogri Meter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --bg: #f6efe8;
+            --card: rgba(255, 252, 248, 0.7);
+            --card-border: rgba(255, 252, 248, 0.3);
+            --text: #1e1916;
+            --text-secondary: #5a4d3e;
+            --shadow: 0 12px 48px rgba(0, 0, 0, 0.06);
+            --border: #e0d3c6;
+            --accent: #c97d4e;
+            --accent-light: #e8c9b4;
+            --accent-dark: #a56034;
+            --glow: rgba(201, 125, 78, 0.15);
+            --glass-bg: rgba(255, 252, 248, 0.55);
+            --input-bg: #ffffff;
+            --success: #3a8c5c;
+            --danger: #c0392b;
+            --guide-bg: rgba(245, 237, 226, 0.4);
+        }
+        .dark {
+            --bg: #13110e;
+            --card: rgba(30, 26, 22, 0.8);
+            --card-border: rgba(60, 52, 44, 0.5);
+            --text: #ece3da;
+            --text-secondary: #b09a86;
+            --shadow: 0 12px 48px rgba(0, 0, 0, 0.5);
+            --border: #3d342d;
+            --accent: #d99b6c;
+            --accent-light: #6b4f3a;
+            --accent-dark: #b87a4e;
+            --glow: rgba(217, 155, 108, 0.12);
+            --glass-bg: rgba(30, 26, 22, 0.6);
+            --input-bg: #1e1a16;
+            --success: #4a9e6f;
+            --danger: #d94a3a;
+            --guide-bg: rgba(40, 35, 30, 0.5);
+        }
+        body {
+            font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: background 0.4s, color 0.3s;
+            position: relative;
+            overflow-x: hidden;
+        }
+        body::before,
+        body::after {
+            content: '';
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+            opacity: 0.2;
+            transition: 0.6s;
+            pointer-events: none;
+        }
+        body::before {
+            width: 500px;
+            height: 500px;
+            background: var(--accent-light);
+            top: -150px;
+            right: -150px;
+        }
+        body::after {
+            width: 400px;
+            height: 400px;
+            background: var(--accent);
+            bottom: -100px;
+            left: -100px;
+            opacity: 0.12;
+        }
+        .dark body::before {
+            opacity: 0.08;
+        }
+        .dark body::after {
+            opacity: 0.08;
+        }
+        .container {
+            max-width: 1240px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding: 0.25rem 0;
+        }
+        .logo {
+            font-family: 'Inter', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .logo small {
+            font-weight: 400;
+            font-size: 0.9rem;
+            -webkit-text-fill-color: var(--text-secondary);
+            opacity: 0.7;
+            letter-spacing: 0;
+        }
+        .header-actions {
+            display: flex;
+            gap: 0.6rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .btn-icon {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 40px;
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text);
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            backdrop-filter: blur(4px);
+        }
+        .btn-icon:hover {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px var(--glow);
+        }
+        .btn-icon svg {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .card {
+            background: var(--card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            border-radius: 28px;
+            padding: 2rem 2.2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            transition: background 0.4s, border 0.3s, box-shadow 0.3s;
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-bottom: 1.4rem;
+        }
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            color: var(--text);
+        }
+        .card-title .icon {
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        @media (max-width: 800px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+            .card {
+                padding: 1.5rem;
+            }
+        }
+        label {
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-secondary);
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 0.8rem 1.2rem;
+            border: 1.5px solid var(--border);
+            border-radius: 16px;
+            background: var(--input-bg);
+            color: var(--text);
+            font-size: 1rem;
+            font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+            transition: 0.25s;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
+        }
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px var(--glow), inset 0 2px 4px rgba(0, 0, 0, 0.02);
+        }
+        textarea {
+            min-height: 200px;
+            resize: vertical;
+            line-height: 1.8;
+        }
+        .flex-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: flex-end;
+            margin-top: 0.8rem;
+        }
+        .flex-row>* {
+            flex: 1 1 140px;
+        }
+        .flex-row>button {
+            flex: 0 1 auto;
+        }
+        .btn {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 0.7rem 1.8rem;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 12px var(--glow);
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.05);
+            box-shadow: 0 8px 24px var(--glow);
+        }
+        .btn:active {
+            transform: scale(0.97);
+        }
+        .btn-secondary {
+            background: var(--border);
+            color: var(--text);
+            box-shadow: none;
+        }
+        .btn-secondary:hover {
+            background: var(--accent-light);
+            color: var(--text);
+        }
+        .btn-success {
+            background: var(--success);
+            box-shadow: 0 4px 12px rgba(58, 140, 92, 0.25);
+        }
+        .btn-danger {
+            background: var(--danger);
+            box-shadow: 0 4px 12px rgba(192, 57, 43, 0.25);
+        }
+        .auto-badge {
+            background: var(--accent-light);
+            color: var(--text);
+            padding: 0.15rem 0.8rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+        #resultsContainer {
+            margin-top: 1.4rem;
+            min-height: 70px;
+            padding: 0.8rem 1rem;
+            background: var(--glass-bg);
+            border-radius: 18px;
+            border: 1.5px dashed var(--border);
+            transition: 0.3s;
+            font-size: 0.95rem;
+        }
+        #resultsContainer:empty::before {
+            content: "📝 विश्लेषण के बाद परिणाम यहाँ दिखेंगे…";
+            color: var(--text-secondary);
+            opacity: 0.4;
+            font-style: italic;
+        }
+        #resultsContainer:has(.result-line) {
+            border: 1.5px solid var(--border);
+            background: var(--card);
+        }
+        .result-line {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+        .result-line:last-child {
+            border-bottom: 0;
+        }
+        .line-num {
+            min-width: 2.4rem;
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 0.85rem;
+        }
+        .line-text {
+            flex: 1;
+            font-weight: 500;
+        }
+        .line-syllables {
+            background: var(--border);
+            border-radius: 40px;
+            padding: 0.1rem 0.9rem;
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+        .line-syllables.ok {
+            background: #a3c9a3;
+            color: #1e4a1e;
+        }
+        .line-syllables.err {
+            background: #f5b7a1;
+            color: #7a2e1a;
+        }
+        .rhyme-badge {
+            border-radius: 40px;
+            padding: 0.1rem 0.9rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            background: var(--border);
+        }
+        .rhyme-badge.match {
+            background: #a3c9a3;
+            color: #1e4a1e;
+        }
+        .rhyme-badge.mismatch {
+            background: #f5b7a1;
+            color: #7a2e1a;
+        }
+        .group-badge {
+            background: var(--accent-light);
+            padding: 0.1rem 0.6rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .stats-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.4rem;
+            padding: 0.8rem 0 0.4rem;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 0.8rem;
+            font-size: 0.85rem;
+        }
+        .stats-bar span {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .stats-bar strong {
+            color: var(--accent);
+        }
+        .script-chip {
+            background: var(--accent);
+            color: #fff;
+            padding: 0.1rem 0.8rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+        .poem-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            max-height: 360px;
+            overflow-y: auto;
+            padding-right: 0.2rem;
+        }
+        .poem-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.7rem 1rem;
+            background: var(--glass-bg);
+            border-radius: 16px;
+            border-left: 4px solid var(--accent);
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .poem-item:hover {
+            background: var(--border);
+            transform: translateX(4px);
+        }
+        .poem-item .title {
+            font-weight: 700;
+        }
+        .poem-item .meta {
+            font-size: 0.75rem;
+            opacity: 0.6;
+        }
+        .poem-item .actions {
+            display: flex;
+            gap: 0.4rem;
+        }
+        .poem-item .actions button {
+            padding: 0.2rem 0.8rem;
+            font-size: 0.7rem;
+            border-radius: 30px;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .github-sync {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: flex-end;
+        }
+        .github-sync>div {
+            flex: 1 1 150px;
+        }
+        .github-sync button {
+            flex: 0 1 auto;
+        }
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--card);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            padding: 1rem 1.8rem;
+            border-radius: 20px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+            transform: translateY(80px);
+            opacity: 0;
+            transition: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            pointer-events: none;
+            z-index: 999;
+            font-weight: 600;
+        }
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .footer {
+            text-align: center;
+            padding: 2rem 0 0.5rem;
+            font-size: 0.85rem;
+            opacity: 0.6;
+            border-top: 1px solid var(--border);
+            margin-top: 1rem;
+            letter-spacing: 0.3px;
+        }
+        .badge {
+            background: var(--border);
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            font-weight: 700;
+        }
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-light);
+            border-radius: 10px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: var(--accent-dark);
+        }
+        .author-field {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+        .author-field>div {
+            flex: 1 1 200px;
+        }
+        .rhyme-pattern-row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            margin-top: 0.4rem;
+        }
+        .rhyme-pattern-row>div {
+            flex: 1 1 200px;
+        }
+        .rhyme-pattern-row button {
+            flex: 0 1 auto;
+        }
+
+        /* ---------- Guide Card Styles ---------- */
+        .guide-card .guide-section {
+            margin-bottom: 1.5rem;
+            padding: 1rem 1.2rem;
+            background: var(--guide-bg);
+            border-radius: 18px;
+            border-left: 4px solid var(--accent);
+        }
+        .guide-card .guide-section h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.4rem;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .guide-card .guide-section p {
+            margin: 0.4rem 0;
+            line-height: 1.6;
+        }
+        .guide-card .example-box {
+            background: var(--glass-bg);
+            padding: 0.8rem 1rem;
+            border-radius: 14px;
+            margin: 0.6rem 0;
+            border: 1px dashed var(--border);
+            font-style: italic;
+            font-weight: 500;
+        }
+        .guide-card .example-box .line {
+            display: block;
+            margin: 0.15rem 0;
+        }
+        .guide-card .activity-box {
+            background: var(--glass-bg);
+            padding: 0.8rem 1rem;
+            border-radius: 14px;
+            margin: 0.6rem 0;
+            border: 1px solid var(--border);
+        }
+        .guide-card .activity-box strong {
+            color: var(--accent);
+        }
+        .guide-card .meter-tag {
+            display: inline-block;
+            background: var(--accent-light);
+            padding: 0.15rem 0.8rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin: 0.2rem 0.2rem;
+        }
+        .guide-toggle {
+            cursor: pointer;
+            user-select: none;
+        }
+        .guide-toggle .arrow {
+            transition: 0.3s;
+        }
+        .guide-toggle .arrow.open {
+            transform: rotate(90deg);
+        }
+        .guide-content {
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            max-height: 0;
+        }
+        .guide-content.open {
+            max-height: 3000px;
+        }
+        .example-load-btn {
+            background: none;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            cursor: pointer;
+            transition: 0.2s;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+        .example-load-btn:hover {
+            background: var(--accent);
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--accent); -webkit-text-fill-color: initial;"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                डोगरी छंद्दर
+                <small>v4.0</small>
+            </div>
+            <div class="header-actions">
+                <span class="auto-badge">🧠 पूर्णतः स्वचालित</span>
+                <button class="btn-icon" id="toggleDark">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Editor Card -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">
+                    <span class="icon">✍️</span> कविता संपादक
+                </div>
+                <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                    <button class="btn btn-success" id="savePoemBtn">💾 सहेजें</button>
+                    <button class="btn btn-danger" id="deletePoemBtn" style="display:none;">🗑️ हटाएं</button>
+                </div>
+            </div>
+
+            <!-- Author & Title fields -->
+            <div class="author-field">
+                <div>
+                    <label>शीर्षक (Title)</label>
+                    <input type="text" id="poemTitle" placeholder="मेरी कविता / My Poem" />
+                </div>
+                <div>
+                    <label>लेखक (Author)</label>
+                    <input type="text" id="poemAuthor" placeholder="कवि का नाम / Author name" />
+                </div>
+            </div>
+
+            <div>
+                <label>कविता (एक पंक्ति प्रति लाइन) <span style="font-weight:400;opacity:0.6;">— स्वचालित रूप से देवनागरी / रोमन पहचान</span></label>
+                <textarea id="poemInput" placeholder="मन आक्खे फ्ही बच्चा होई जा,&#10;माँ दी गोदी जेई सेई जा।&#10;&#10;या Hinglish में लिखें:&#10;Mann aakhe phir bachcha hoi ja,&#10;Maa di godi jei sei ja."></textarea>
+            </div>
+
+            <!-- Rhyme Pattern Row -->
+            <div class="rhyme-pattern-row">
+                <div>
+                    <label>📏 मीटर पैटर्न</label>
+                    <input type="text" id="meterPattern" value="10,10,10,10" placeholder="10,8,8" />
+                </div>
+                <div>
+                    <label>🔤 तुक अक्षर</label>
+                    <input type="number" id="rhymeLen" value="3" min="1" max="6" />
+                </div>
+                <div style="flex:2;">
+                    <label>🎯 तुक पैटर्न (Rhyme Scheme)</label>
+                    <div style="display:flex; gap:0.5rem;">
+                        <input type="text" id="rhymePattern" placeholder="1-2,3-4,5-6" style="flex:1;" />
+                        <button class="btn btn-secondary" id="autoPatternBtn" style="padding:0.5rem 1.2rem; flex:0;">Auto</button>
+                    </div>
+                    <div style="font-size:0.7rem; opacity:0.5; margin-top:0.2rem;">खाली छोड़ने पर `1-2,3-4,...` माना जाएगा</div>
+                </div>
+            </div>
+
+            <div class="flex-row">
+                <button class="btn" id="analyzeBtn">🔍 विश्लेषण</button>
+                <button class="btn btn-secondary" id="autoDetectBtn">⚡ Auto (Meter & Rhyme)</button>
+                <button class="btn btn-secondary" id="detectMeterBtn">🎯 पहचानें छंद</button>
+                <button class="btn btn-secondary" id="clearResultsBtn">🧹 साफ करें</button>
+            </div>
+            <div id="resultsContainer"></div>
+        </div>
+
+        <!-- Guide Card -->
+        <div class="card guide-card" id="guideCard">
+            <div class="card-header guide-toggle" id="guideToggle">
+                <div class="card-title">
+                    <span class="icon">📖</span> छंद ज्ञान (Meter Guide)
+                    <span class="arrow" id="guideArrow">▶</span>
+                </div>
+                <span style="font-size:0.7rem; opacity:0.5;">क्लिक करें खोलने/बंद करने के लिए</span>
+            </div>
+            <div class="guide-content" id="guideContent">
+                <!-- Introduction -->
+                <div class="guide-section">
+                    <h4>🎵 छंद क्या है?</h4>
+                    <p>जैसे हर गाने में एक <strong>बीट</strong> होती है, वैसे ही कविता में शब्दों का एक छुपा हुआ संगीत होता है – उसे <strong>छंद</strong> कहते हैं।</p>
+                    <p><strong>बच्चों को सिखाने का आसान तरीका:</strong> “अपने दिल पर हाथ रखो – <em>धक-धक, धक-धक</em> – यह आपके शरीर का छंद है!”</p>
+                </div>
+
+                <!-- Building Blocks -->
+                <div class="guide-section">
+                    <h4>🧱 छंद के पाँच खंभे</h4>
+                    <ul style="list-style:none; padding:0;">
+                        <li><strong>1. मात्रा (Beat):</strong> अक्षर बोलने में लगने वाला समय – <span class="meter-tag">लघु (1)</span> (हल्की ताली) और <span class="meter-tag">गुरु (2)</span> (ज़ोरदार ताली)</li>
+                        <li><strong>2. वर्ण (Letter):</strong> सिर्फ अक्षर गिनती – “कमल” = 3 वर्ण</li>
+                        <li><strong>3. यति (Pause):</strong> कविता में विराम – सांस लेने की जगह</li>
+                        <li><strong>4. गति (Flow):</strong> पढ़ने की रफ़्तार – नदी (धीमी) या झरना (तेज़)</li>
+                        <li><strong>5. तुक (Rhyme):</strong> अंत में मिलते-जुलते शब्द – राजा-बाजा, पानी-रानी</li>
+                    </ul>
+                </div>
+
+                <!-- Types of Chhand -->
+                <div class="guide-section">
+                    <h4>📚 मुख्य छंद प्रकार (Types of Meter)</h4>
+                    <div style="margin:0.5rem 0;">
+                        <h5 style="margin:0.2rem 0; color:var(--accent);">1. मात्रिक छंद (Beat-Counting Meter)</h5>
+                        <p>मात्राओं (Beats) को गिना जाता है। बाल-कविताओं में सबसे ज्यादा उपयोग।</p>
+                        <div style="display:flex; flex-wrap:wrap; gap:1rem;">
+                            <div style="flex:1; min-width:200px; background:var(--glass-bg); padding:0.6rem; border-radius:14px;">
+                                <strong>🌿 दोहा (Doha)</strong>
+                                <div style="font-size:0.9rem;">पहली+तीसरी = 13, दूसरी+चौथी = 11 मात्राएँ</div>
+                                <div class="example-box">
+                                    <span class="line"><em>बड़ा हुआ तो क्या हुआ, जैसे पेड़ खजूर।</em> (13 + 11)</span>
+                                    <span class="line"><em>पंथी को छाया नहीं, फल लागैं अति दूर॥</em> (13 + 11)</span>
+                                </div>
+                                <button class="example-load-btn" data-example="doha">📥 इस उदाहरण को लोड करें</button>
+                            </div>
+                            <div style="flex:1; min-width:200px; background:var(--glass-bg); padding:0.6rem; border-radius:14px;">
+                                <strong>🌸 चौपाई (Chaupai)</strong>
+                                <div style="font-size:0.9rem;">हर पंक्ति में 16-16 मात्राएँ</div>
+                                <div class="example-box">
+                                    <span class="line"><em>जय हनुमान ज्ञान गुन सागर।</em> (16)</span>
+                                    <span class="line"><em>जय कपीस तिहुँ लोक उजागर॥</em> (16)</span>
+                                </div>
+                                <button class="example-load-btn" data-example="chaupai">📥 इस उदाहरण को लोड करें</button>
+                            </div>
+                        </div>
+                        <div style="margin-top:0.5rem;">
+                            <h5 style="margin:0.2rem 0; color:var(--accent);">2. वर्णिक छंद (Letter-Counting Meter)</h5>
+                            <p>सिर्फ अक्षरों (Letters) की संख्या निश्चित। (जैसे सवैया, कवित्त)</p>
+                        </div>
+                        <div style="margin-top:0.5rem;">
+                            <h5 style="margin:0.2rem 0; color:var(--accent);">3. मुक्तक छंद (Free Verse)</h5>
+                            <p>बिना मात्रा/वर्ण के, केवल आंतरिक लय और भाव।</p>
+                            <div class="example-box">
+                                <span class="line"><em>आसमान में उड़ा गुब्बारा,</em></span>
+                                <span class="line"><em>लाल, पीला, नीला, प्यारा!</em></span>
+                                <span class="line"><em>हवा चली तो वह घबराया,</em></span>
+                                <span class="line"><em>फट से ऊपर जाकर छुप गया!</em></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Multilingual -->
+                <div class="guide-section">
+                    <h4>🌍 बहुभाषी दृष्टिकोण</h4>
+                    <p>छंद सिर्फ हिंदी में नहीं, दुनिया की हर भाषा में है – अंग्रेजी में <strong>"Poetic Meter"</strong>।</p>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; font-size:0.9rem;">
+                        <div><strong>हिंदी</strong> – छंद, तुक, लघु-गुरु</div>
+                        <div><strong>English</strong> – Meter, Rhyme, Stressed/Unstressed</div>
+                    </div>
+                    <div class="example-box" style="background:var(--glass-bg);">
+                        <span class="line"><em>Twinkle, twinkle, little star,</em></span>
+                        <span class="line"><em>How I wonder what you are!</em></span>
+                        <span style="font-size:0.8rem;">(तुक: star–are, लय: stressed/unstressed)</span>
+                    </div>
+                </div>
+
+                <!-- Activities -->
+                <div class="guide-section">
+                    <h4>🎮 क्लासरूम एक्टिविटीज़</h4>
+                    <div class="activity-box">
+                        <strong>खेल 1: 'ताली और चुटकी'</strong>
+                        <p>शिक्षक एक शब्द बोले – <strong>लघु</strong> (छोटी मात्रा) पर <em>चुटकी</em>, <strong>गुरु</strong> (बड़ी मात्रा) पर <em>ताली</em>।</p>
+                        <p>जैसे: <em>“किताब”</em> → चुटकी (कि) - ताली (ता) - चुटकी (ब)</p>
+                    </div>
+                    <div class="activity-box">
+                        <strong>खेल 2: 'तुकबंदी का पेड़'</strong>
+                        <p>ब्लैकबोर्ड पर “रात” लिखें – बच्चे शाखाओं पर मिलते-जुलते शब्द लिखें: <em>बात, लात, मात, सात, घात</em>।</p>
+                    </div>
+                    <div class="activity-box">
+                        <strong>खेल 3: 'अपनी चौपाई खुद बनाओ'</strong>
+                        <p>16 तालियों का एक सेट – बच्चे कोई चार पंक्तियाँ लिखें जिनमें हर पंक्ति में 16 मात्राएँ हों।</p>
+                    </div>
+                </div>
+
+                <!-- Tips -->
+                <div class="guide-section">
+                    <h4>💡 शिक्षकों के लिए सुनहरे सुझाव</h4>
+                    <ul style="list-style:circle; padding-left:1.2rem;">
+                        <li><strong>पहले गानी है, फिर नापनी है:</strong> बच्चों को पहले कविता गाने दें, फिर नियम बताएँ।</li>
+                        <li><strong>गलतियों पर न टोकें:</strong> उनके प्रवाह और तुक की तारीफ करें।</li>
+                        <li><strong>शारीरिक जुड़ाव:</strong> मार्चिंग, कूदना, हाथ लहराना – लय को शरीर का हिस्सा बनाएँ।</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Library & GitHub -->
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"><span class="icon">📚</span> मेरी कविताएँ</div>
+                    <span class="badge" id="poemCount">0</span>
+                </div>
+                <div class="poem-list" id="poemList">
+                    <p style="opacity:0.4;text-align:center;padding:1.5rem 0;font-style:italic;">अभी कोई कविता नहीं</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"><span class="icon">☁️</span> GitHub सिंक</div>
+                </div>
+                <div style="margin-bottom:1rem;font-size:0.9rem;opacity:0.6;">
+                    अपनी सभी कविताओं को JSON फाइल के रूप में GitHub पर भेजें / लोड करें।
+                </div>
+                <div class="github-sync">
+                    <div>
+                        <label>Token (classic)</label>
+                        <input type="password" id="githubToken" placeholder="ghp_..." />
+                    </div>
+                    <div>
+                        <label>Repo (owner/repo)</label>
+                        <input type="text" id="githubRepo" placeholder="user/dogri-poems" />
+                    </div>
+                    <div>
+                        <label>File path</label>
+                        <input type="text" id="githubPath" value="poems.json" />
+                    </div>
+                    <button class="btn btn-success" id="githubPushBtn">🚀 भेजें</button>
+                    <button class="btn btn-secondary" id="githubPullBtn">⬇️ लोड करें</button>
+                </div>
+                <div id="githubStatus" style="margin-top:0.8rem;font-size:0.9rem;min-height:1.5rem;"></div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            This software is made by Sumit Khajuria © 2026 for Dogri Language.
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        (function() {
+            // ---------- Safe Storage ----------
+            function getStorage() {
+                try { localStorage.setItem('_t', '1');
+                    localStorage.removeItem('_t'); return localStorage; } catch (e) {
+                    try { sessionStorage.setItem('_t', '1');
+                        sessionStorage.removeItem('_t'); return sessionStorage; } catch (e2) {
+                        const store = {};
+                        return { getItem: k => store[k] || null, setItem: (k, v) => { store[k] = v; },
+                            removeItem: k => delete store[k] };
+                    }
+                }
+            }
+            const storage = getStorage();
+
+            // ---------- State ----------
+            let currentPoemId = null;
+            let poemLibrary = JSON.parse(storage.getItem('dogri_poems') || '[]');
+            let debounceTimer = null;
+
+            // DOM refs
+            const titleInput = document.getElementById('poemTitle');
+            const authorInput = document.getElementById('poemAuthor');
+            const poemInput = document.getElementById('poemInput');
+            const meterPatternInput = document.getElementById('meterPattern');
+            const rhymeLenInput = document.getElementById('rhymeLen');
+            const rhymePatternInput = document.getElementById('rhymePattern');
+            const resultsContainer = document.getElementById('resultsContainer');
+            const poemListEl = document.getElementById('poemList');
+            const poemCountEl = document.getElementById('poemCount');
+            const saveBtn = document.getElementById('savePoemBtn');
+            const deleteBtn = document.getElementById('deletePoemBtn');
+            const analyzeBtn = document.getElementById('analyzeBtn');
+            const autoDetectBtn = document.getElementById('autoDetectBtn');
+            const detectMeterBtn = document.getElementById('detectMeterBtn');
+            const clearResultsBtn = document.getElementById('clearResultsBtn');
+            const autoPatternBtn = document.getElementById('autoPatternBtn');
+            const toastEl = document.getElementById('toast');
+            const toggleDarkBtn = document.getElementById('toggleDark');
+
+            const githubToken = document.getElementById('githubToken');
+            const githubRepo = document.getElementById('githubRepo');
+            const githubPath = document.getElementById('githubPath');
+            const githubPushBtn = document.getElementById('githubPushBtn');
+            const githubPullBtn = document.getElementById('githubPullBtn');
+            const githubStatus = document.getElementById('githubStatus');
+
+            // Guide toggle
+            const guideToggle = document.getElementById('guideToggle');
+            const guideContent = document.getElementById('guideContent');
+            const guideArrow = document.getElementById('guideArrow');
+            let guideOpen = false;
+            guideToggle.addEventListener('click', function() {
+                guideOpen = !guideOpen;
+                guideContent.classList.toggle('open', guideOpen);
+                guideArrow.classList.toggle('open', guideOpen);
+                guideArrow.textContent = guideOpen ? '▼' : '▶';
+            });
+            // Open by default
+            guideOpen = true;
+            guideContent.classList.add('open');
+            guideArrow.classList.add('open');
+            guideArrow.textContent = '▼';
+
+            // ---------- Helpers ----------
+            function showToast(msg, dur = 3000) {
+                toastEl.textContent = msg;
+                toastEl.classList.add('show');
+                clearTimeout(toastEl._hide);
+                toastEl._hide = setTimeout(() => toastEl.classList.remove('show'), dur);
+            }
+
+            function renderPoemList() {
+                if (!poemLibrary.length) {
+                    poemListEl.innerHTML =
+                        `<p style="opacity:0.4;text-align:center;padding:1.5rem 0;font-style:italic;">अभी कोई कविता नहीं</p>`;
+                    poemCountEl.textContent = '0';
+                    return;
+                }
+                poemListEl.innerHTML = poemLibrary.map((p, idx) => {
+                    const lines = p.text.split('\n').filter(l => l.trim()).length;
+                    const date = new Date(p.updated).toLocaleDateString('hi-IN');
+                    const author = p.author ? ` • ${p.author}` : '';
+                    return `
+                            <div class="poem-item" data-id="${idx}">
+                                <div style="flex:1;min-width:100px;">
+                                    <div class="title">${p.title || 'बिना शीर्षक'}${author}</div>
+                                    <div class="meta">${lines} पंक्तियाँ • ${date}</div>
+                                </div>
+                                <div class="actions">
+                                    <button class="load-poem" data-id="${idx}" style="background:var(--accent);color:#fff;">📂</button>
+                                    <button class="delete-poem" data-id="${idx}" style="background:var(--danger);color:#fff;">🗑️</button>
+                                </div>
+                            </div>
+                        `;
+                }).join('');
+                poemCountEl.textContent = poemLibrary.length;
+
+                document.querySelectorAll('.load-poem').forEach(b => b.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    loadPoem(parseInt(this.dataset.id));
+                }));
+                document.querySelectorAll('.delete-poem').forEach(b => b.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const idx = parseInt(this.dataset.id);
+                    if (confirm('हटाएं?')) {
+                        poemLibrary.splice(idx, 1);
+                        saveLibrary();
+                        renderPoemList();
+                        if (currentPoemId === idx) { currentPoemId = null;
+                            titleInput.value = '';
+                            authorInput.value = '';
+                            poemInput.value = '';
+                            deleteBtn.style.display = 'none'; }
+                        showToast('🗑️ हटा दिया');
+                    }
+                }));
+                document.querySelectorAll('.poem-item').forEach(el => el.addEventListener('click', function() {
+                    loadPoem(parseInt(this.dataset.id));
+                }));
+            }
+
+            function saveLibrary() { storage.setItem('dogri_poems', JSON.stringify(poemLibrary));
+                renderPoemList(); }
+
+            function loadPoem(idx) {
+                const p = poemLibrary[idx];
+                if (!p) return;
+                currentPoemId = idx;
+                titleInput.value = p.title || '';
+                authorInput.value = p.author || '';
+                poemInput.value = p.text;
+                deleteBtn.style.display = 'inline-flex';
+                showToast(`📂 "${p.title || 'बिना शीर्षक'}" लोड किया`);
+                setTimeout(autoDetect, 300);
+            }
+
+            function saveCurrentPoem() {
+                const title = titleInput.value.trim() || 'बिना शीर्षक';
+                const author = authorInput.value.trim() || '';
+                const text = poemInput.value;
+                if (!text.trim()) { showToast('⚠️ खाली है', 2000); return false; }
+                const now = Date.now();
+                if (currentPoemId !== null && poemLibrary[currentPoemId]) {
+                    poemLibrary[currentPoemId].title = title;
+                    poemLibrary[currentPoemId].author = author;
+                    poemLibrary[currentPoemId].text = text;
+                    poemLibrary[currentPoemId].updated = now;
+                } else {
+                    poemLibrary.push({ title, author, text, created: now, updated: now });
+                    currentPoemId = poemLibrary.length - 1;
+                }
+                saveLibrary();
+                deleteBtn.style.display = 'inline-flex';
+                showToast('💾 सहेजा गया');
+                return true;
+            }
+
+            function autoSave() {
+                try {
+                    const t = titleInput.value.trim(),
+                        a = authorInput.value.trim(),
+                        tx = poemInput.value;
+                    if (tx.trim()) { storage.setItem('dogri_draft_title', t);
+                        storage.setItem('dogri_draft_author', a);
+                        storage.setItem('dogri_draft_text', tx); }
+                } catch (e) {}
+            }
+            setInterval(autoSave, 1000);
+
+            function restoreDraft() {
+                const t = storage.getItem('dogri_draft_title') || '';
+                const a = storage.getItem('dogri_draft_author') || '';
+                const tx = storage.getItem('dogri_draft_text') || '';
+                if (tx && !poemInput.value.trim()) {
+                    titleInput.value = t;
+                    authorInput.value = a;
+                    poemInput.value = tx;
+                    showToast('📄 पिछला ड्राफ्ट पुनर्स्थापित', 2000);
+                    setTimeout(autoDetect, 300);
+                }
+            }
+
+            // ---------- Example Poems (Doha, Chaupai) ----------
+            const examplePoems = {
+                doha: {
+                    title: "दोहा (कबीर)",
+                    author: "कबीर दास",
+                    text: `बड़ा हुआ तो क्या हुआ, जैसे पेड़ खजूर।\nपंथी को छाया नहीं, फल लागैं अति दूर॥`
+                },
+                chaupai: {
+                    title: "चौपाई (हनुमान चालीसा)",
+                    author: "तुलसीदास",
+                    text: `जय हनुमान ज्ञान गुन सागर।\nजय कपीस तिहुँ लोक उजागर॥`
+                }
+            };
+
+            // ---------- Counting Engines (fully automatic) ----------
+            function countDevanagari(line) {
+                const consonantRegex = /[\u0915-\u0939\u0958-\u095F]/;
+                const halant = '\u094D';
+                const matras = ['ा', 'ि', 'ी', 'ु', 'ू', 'े', 'ै', 'ो', 'ौ', 'ॅ', 'ॉ', 'ॆ', 'ॊ'];
+                const vowels = ['अ', 'आ', 'इ', 'ई', 'उ', 'ऊ', 'ए', 'ऐ', 'ओ', 'औ', 'ऋ', 'ॠ', 'ऌ', 'ॡ', 'अं', 'अः'];
+                let count = 0,
+                    i = 0;
+                while (i < line.length) {
+                    const ch = line[i];
+                    if (vowels.includes(ch)) { count++;
+                        i++; continue; }
+                    if (matras.includes(ch)) { count++;
+                        i++; continue; }
+                    if (consonantRegex.test(ch)) {
+                        if (i + 1 < line.length && line[i + 1] === halant) { i += 2; continue; }
+                        if (i + 1 < line.length && matras.includes(line[i + 1])) { i++; continue; }
+                        count++;
+                        i++;
+                        continue;
+                    }
+                    i++;
+                }
+                return count > 0 ? count : (line.trim().length > 0 ? 1 : 0);
+            }
+
+            function countRoman(line) {
+                return (line.match(/[a-zA-Z]/g) || []).length;
+            }
+
+            function isDevanagari(line) {
+                return /[\u0900-\u097F]/.test(line);
+            }
+
+            function countSyllables(line) {
+                if (isDevanagari(line)) {
+                    return countDevanagari(line);
+                } else {
+                    return countRoman(line);
+                }
+            }
+
+            function getRhymeEnding(line, len) {
+                const clean = line.trim().replace(/[,.;!?\-—।॥:]+$/, '').trim();
+                if (isDevanagari(clean)) {
+                    if (clean.length < len) return clean;
+                    return clean.slice(-len);
+                } else {
+                    const letters = clean.replace(/[^a-zA-Z]/g, '');
+                    if (letters.length < len) return letters;
+                    return letters.slice(-len);
+                }
+            }
+
+            // ---------- Rhyme Pattern Parsing ----------
+            function parseRhymePattern(patternStr, totalLines) {
+                if (!patternStr || patternStr.trim() === '') {
+                    const groups = [];
+                    for (let i = 1; i <= totalLines; i += 2) {
+                        const group = [];
+                        for (let j = i; j <= Math.min(i + 1, totalLines); j++) {
+                            group.push(j);
+                        }
+                        if (group.length) groups.push(group);
+                    }
+                    return groups;
+                }
+                const parts = patternStr.split(',').map(p => p.trim()).filter(p => p.length > 0);
+                const groups = [];
+                for (let part of parts) {
+                    if (part.includes('-')) {
+                        const [start, end] = part.split('-').map(s => parseInt(s.trim(), 10));
+                        if (!isNaN(start) && !isNaN(end) && start > 0 && end > 0 && start <= end && end <= totalLines) {
+                            const group = [];
+                            for (let i = start; i <= end; i++) group.push(i);
+                            groups.push(group);
+                        } else {
+                            showToast(`⚠️ अमान्य पैटर्न: ${part}`, 2000);
+                        }
+                    } else {
+                        const num = parseInt(part, 10);
+                        if (!isNaN(num) && num > 0 && num <= totalLines) {
+                            groups.push([num]);
+                        } else {
+                            showToast(`⚠️ अमान्य पैटर्न: ${part}`, 2000);
+                        }
+                    }
+                }
+                if (groups.length === 0) {
+                    return parseRhymePattern('', totalLines);
+                }
+                return groups;
+            }
+
+            // ---------- Auto-detect rhyme pattern ----------
+            function autoDetectRhymePattern(lines, rhymeLen) {
+                if (!lines.length) return '';
+                const endings = lines.map(line => getRhymeEnding(line, rhymeLen));
+                const map = new Map();
+                endings.forEach((end, idx) => {
+                    if (!map.has(end)) map.set(end, []);
+                    map.get(end).push(idx + 1);
+                });
+                const sortedGroups = Array.from(map.values()).sort((a, b) => a[0] - b[0]);
+                const patternParts = sortedGroups.map(group => {
+                    const sorted = group.sort((a, b) => a - b);
+                    let ranges = [];
+                    let start = sorted[0],
+                        end = sorted[0];
+                    for (let i = 1; i < sorted.length; i++) {
+                        if (sorted[i] === end + 1) {
+                            end = sorted[i];
+                        } else {
+                            ranges.push(start === end ? start.toString() : `${start}-${end}`);
+                            start = end = sorted[i];
+                        }
+                    }
+                    ranges.push(start === end ? start.toString() : `${start}-${end}`);
+                    return ranges.join(',');
+                });
+                return patternParts.join(',');
+            }
+
+            // ---------- Meter Type Detection ----------
+            function detectMeterType(lines) {
+                if (lines.length < 2) return { type: 'अपर्याप्त पंक्तियाँ', match: false };
+                const counts = lines.map(l => countSyllables(l));
+                const pattern = counts.join(',');
+
+                // Known meters
+                const meters = [
+                    { name: 'दोहा (Doha)', pattern: '13,11,13,11', desc: 'पहली+तीसरी = 13, दूसरी+चौथी = 11' },
+                    { name: 'चौपाई (Chaupai)', pattern: '16,16,16,16', desc: 'हर पंक्ति में 16 मात्राएँ' },
+                ];
+
+                // Check if any meter matches exactly
+                for (let m of meters) {
+                    if (pattern === m.pattern) {
+                        return { type: m.name, match: true, desc: m.desc, pattern: pattern };
+                    }
+                }
+
+                // Also check if the pattern is a repeating sequence (e.g., 8,8,8,8) but not in list
+                // We'll just return 'अन्य'
+                return { type: 'अन्य (अज्ञात छंद)', match: false, pattern: pattern };
+            }
+
+            // ---------- Analysis (with rhyme patterns) ----------
+            function analyzePoem(poemLines, meterPattern, rhymeLen, patternStr) {
+                const lines = poemLines.filter(l => l.trim().length > 0);
+                if (!lines.length) return { error: 'कोई पंक्ति नहीं' };
+                const patternParts = meterPattern.split(/[\s,]+/).filter(p => p.length > 0);
+                let expected = patternParts.map(p => parseInt(p, 10));
+                if (expected.some(isNaN)) expected = lines.map(() => 8);
+
+                const groups = parseRhymePattern(patternStr, lines.length);
+                const lineGroupMap = {};
+                groups.forEach((group, gIdx) => {
+                    group.forEach(lineNum => {
+                        lineGroupMap[lineNum] = gIdx;
+                    });
+                });
+
+                const results = [];
+                let totalMismatch = 0,
+                    totalSyllables = 0;
+                for (let i = 0; i < lines.length; i++) {
+                    const syll = countSyllables(lines[i]);
+                    totalSyllables += syll;
+                    const exp = expected[i % expected.length];
+                    const match = syll === exp;
+                    if (!match) totalMismatch++;
+                    const ending = getRhymeEnding(lines[i], rhymeLen);
+                    const groupIdx = lineGroupMap[i + 1] !== undefined ? lineGroupMap[i + 1] : -1;
+                    results.push({
+                        index: i + 1,
+                        text: lines[i],
+                        syllables: syll,
+                        expected: exp,
+                        match: match,
+                        ending: ending,
+                        group: groupIdx
+                    });
+                }
+
+                let totalRhymeMatches = 0;
+                let totalLinesInGroups = 0;
+                const groupEndings = {};
+                for (let g = 0; g < groups.length; g++) {
+                    const groupLines = groups[g];
+                    if (groupLines.length === 0) continue;
+                    const firstLineIdx = groupLines[0] - 1;
+                    const firstEnding = results[firstLineIdx] ? results[firstLineIdx].ending : '';
+                    groupEndings[g] = firstEnding;
+                    groupLines.forEach(lineNum => {
+                        const idx = lineNum - 1;
+                        if (results[idx]) {
+                            const isMatch = (results[idx].ending === firstEnding);
+                            results[idx].rhymeMatch = isMatch;
+                            if (isMatch) totalRhymeMatches++;
+                            totalLinesInGroups++;
+                        }
+                    });
+                }
+                for (let r of results) {
+                    if (r.group === -1) {
+                        r.rhymeMatch = false;
+                    }
+                }
+
+                const rhymePercent = totalLinesInGroups > 0 ? Math.round((totalRhymeMatches / totalLinesInGroups) * 100) : 0;
+                const avgSyllables = results.length ? (totalSyllables / results.length) : 0;
+
+                // Detect meter type
+                const meterType = detectMeterType(lines);
+
+                return {
+                    lines: results,
+                    totalLines: lines.length,
+                    totalMismatch,
+                    firstEnding: groups.length > 0 ? groupEndings[0] || '' : '',
+                    rhymeLen,
+                    rhymePercent,
+                    avgSyllables: avgSyllables.toFixed(1),
+                    totalSyllables,
+                    groups: groups,
+                    groupEndings: groupEndings,
+                    totalRhymeMatches,
+                    totalLinesInGroups,
+                    meterType: meterType
+                };
+            }
+
+            function renderResults(data) {
+                if (data.error) {
+                    resultsContainer.innerHTML = `<p style="color:var(--danger);">⚠️ ${data.error}</p>`;
+                    return;
+                }
+                if (!data.lines || !data.lines.length) {
+                    resultsContainer.innerHTML = `<p style="opacity:0.5;">📝 कोई पंक्ति नहीं</p>`;
+                    return;
+                }
+
+                const firstLine = data.lines[0].text;
+                const isDev = isDevanagari(firstLine);
+                const scriptLabel = isDev ? 'देवनागरी (अक्षर गिनती)' : 'रोमन (Letters)';
+                const modeLabel = isDev ? 'Syllables' : 'Letters';
+
+                let meterDisplay = '';
+                if (data.meterType && data.meterType.match) {
+                    meterDisplay = `<span class="meter-tag" style="background:var(--success);color:#fff;">✅ ${data.meterType.type}</span>`;
+                } else if (data.meterType && data.meterType.type) {
+                    meterDisplay = `<span class="meter-tag">🔍 ${data.meterType.type}</span>`;
+                }
+
+                let html = `<div class="stats-bar">
+                        <span>📝 कुल: <strong>${data.totalLines}</strong></span>
+                        <span>📊 मीटर त्रुटियाँ: <strong style="color:${data.totalMismatch>0?'var(--danger)':'var(--success)'}">${data.totalMismatch}</strong></span>
+                        <span>🎯 तुक सामंजस्य: <strong>${data.rhymePercent}%</strong> (${data.totalRhymeMatches}/${data.totalLinesInGroups})</span>
+                        <span>📊 औसत ${modeLabel}: <strong>${data.avgSyllables}</strong></span>
+                        <span>🔤 तुक: <strong>${data.firstEnding || '—'}</strong></span>
+                        ${meterDisplay ? `<span>${meterDisplay}</span>` : ''}
+                        <span class="script-chip">🧠 ${scriptLabel}</span>
+                    </div>`;
+
+                if (data.groups && data.groups.length) {
+                    const groupInfo = data.groups.map((g, idx) => {
+                        const ending = data.groupEndings[idx] || '';
+                        return `G${idx+1} (${g.join(',')}) → "${ending}"`;
+                    }).join(' | ');
+                    html += `<div style="font-size:0.8rem; opacity:0.7; margin-bottom:0.5rem;">📋 समूह: ${groupInfo}</div>`;
+                }
+
+                for (let r of data.lines) {
+                    const syllClass = r.match ? 'ok' : 'err';
+                    const rhymeClass = r.rhymeMatch ? 'match' : 'mismatch';
+                    const rhymeLabel = r.rhymeMatch ? '✅' : '❌';
+                    const groupLabel = r.group !== undefined && r.group >= 0 ? `G${r.group+1}` : '—';
+                    html += `<div class="result-line">
+                            <span class="line-num">${r.index}</span>
+                            <span class="line-text">${r.text}</span>
+                            <span class="line-syllables ${syllClass}">${r.syllables}/${r.expected}</span>
+                            <span class="rhyme-badge ${rhymeClass}">${r.ending} ${rhymeLabel}</span>
+                            <span class="group-badge">${groupLabel}</span>
+                        </div>`;
+                }
+                resultsContainer.innerHTML = html;
+            }
+
+            // ---------- Auto Detect (Meter + Rhyme Pattern + Analysis) ----------
+            function autoDetect() {
+                try {
+                    const text = poemInput.value;
+                    const rawLines = text.split('\n');
+                    const lines = rawLines.map(l => l.trim()).filter(l => l.length > 0);
+                    if (lines.length < 1) { resultsContainer.innerHTML = ''; return; }
+
+                    const counts = lines.map(l => countSyllables(l));
+                    meterPatternInput.value = counts.join(',');
+
+                    let bestLen = 2,
+                        bestScore = Infinity;
+                    for (let l = 1; l <= 5; l++) {
+                        const endings = lines.map(line => getRhymeEnding(line, l));
+                        const distinct = new Set(endings).size;
+                        if (distinct < bestScore || (distinct === bestScore && l > bestLen)) {
+                            bestScore = distinct;
+                            bestLen = l;
+                        }
+                    }
+                    rhymeLenInput.value = bestLen;
+
+                    const pattern = autoDetectRhymePattern(lines, bestLen);
+                    rhymePatternInput.value = pattern;
+
+                    const patternStr = rhymePatternInput.value.trim();
+                    const meterPat = meterPatternInput.value.trim() || '10,10,10,10';
+                    const rhymeLen = parseInt(rhymeLenInput.value, 10) || 3;
+                    const result = analyzePoem(lines, meterPat, rhymeLen, patternStr);
+                    renderResults(result);
+                } catch (e) {
+                    console.error(e);
+                    resultsContainer.innerHTML = `<p style="color:var(--danger);">⚠️ त्रुटि: ${e.message}</p>`;
+                }
+            }
+
+            function debouncedAutoDetect() {
+                clearTimeout(debounceTimer);
+                debounceTimer = setTimeout(autoDetect, 600);
+            }
+
+            // ---------- Manual Analyze ----------
+            function manualAnalyze() {
+                try {
+                    const lines = poemInput.value.split('\n');
+                    const meterPat = meterPatternInput.value.trim() || '10,10,10,10';
+                    const rhymeLen = parseInt(rhymeLenInput.value, 10) || 3;
+                    const patternStr = rhymePatternInput.value.trim() || '';
+                    const result = analyzePoem(lines, meterPat, rhymeLen, patternStr);
+                    renderResults(result);
+                } catch (e) {
+                    resultsContainer.innerHTML = `<p style="color:var(--danger);">⚠️ ${e.message}</p>`;
+                }
+            }
+
+            // ---------- Auto Pattern Button ----------
+            function autoPattern() {
+                const text = poemInput.value;
+                const rawLines = text.split('\n');
+                const lines = rawLines.map(l => l.trim()).filter(l => l.length > 0);
+                if (lines.length < 2) { showToast('⚠️ कम से कम 2 पंक्तियाँ चाहिए', 2000); return; }
+                const rhymeLen = parseInt(rhymeLenInput.value, 10) || 3;
+                const pattern = autoDetectRhymePattern(lines, rhymeLen);
+                rhymePatternInput.value = pattern;
+                showToast(`🎯 तुक पैटर्न: ${pattern}`, 2000);
+                manualAnalyze();
+            }
+
+            // ---------- Detect Meter Type (standalone) ----------
+            function detectMeter() {
+                const text = poemInput.value;
+                const rawLines = text.split('\n');
+                const lines = rawLines.map(l => l.trim()).filter(l => l.length > 0);
+                if (lines.length < 2) { showToast('⚠️ कम से कम 2 पंक्तियाँ चाहिए', 2000); return; }
+                const result = detectMeterType(lines);
+                let msg = `📏 मीटर पैटर्न: ${result.pattern}`;
+                if (result.match) {
+                    msg += `\n✅ छंद: ${result.type} – ${result.desc}`;
+                } else {
+                    msg += `\n🔍 छंद: ${result.type}`;
+                }
+                showToast(msg, 5000);
+                // Also append to results? We'll show in results too.
+                // We can reuse the analysis to show with meter detection.
+                manualAnalyze(); // this will show the meter type in stats bar
+            }
+
+            // ---------- Example Load ----------
+            function loadExample(type) {
+                const ex = examplePoems[type];
+                if (!ex) return;
+                titleInput.value = ex.title;
+                authorInput.value = ex.author;
+                poemInput.value = ex.text;
+                showToast(`📥 "${ex.title}" लोड किया`, 2000);
+                setTimeout(autoDetect, 300);
+            }
+
+            // ---------- GitHub ----------
+            async function githubPush() {
+                const token = githubToken.value.trim(),
+                    repo = githubRepo.value.trim(),
+                    path = githubPath.value.trim() || 'poems.json';
+                if (!token || !repo) { showToast('⚠️ Token और Repo भरें', 3000); return; }
+                if (!poemLibrary.length) { showToast('⚠️ कोई कविता नहीं', 3000); return; }
+                const content = JSON.stringify(poemLibrary, null, 2);
+                const encoded = btoa(unescape(encodeURIComponent(content)));
+                const url = `https://api.github.com/repos/${repo}/contents/${path}`;
+                try {
+                    githubStatus.textContent = '⏳ भेज रहा...';
+                    let sha = null;
+                    try { const r = await fetch(url, { headers: { Authorization: `token ${token}` } }); if (r.ok) { const d =
+                                await r.json();
+                            sha = d.sha; } } catch (e) {}
+                    const payload = { message: `Update ${new Date().toISOString()}`, content: encoded, sha: sha ||
+                        undefined };
+                    const resp = await fetch(url, { method: 'PUT', headers: { Authorization: `token ${token}`,
+                            'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+                    if (resp.ok) { githubStatus.textContent = '✅ भेजा गया!';
+                        showToast('🚀 GitHub भेजा!'); } else { const e = await resp.json();
+                        githubStatus.textContent = `❌ ${e.message || resp.status}`;
+                        showToast('❌ त्रुटि', 4000); }
+                } catch (e) { githubStatus.textContent = `❌ ${e.message}`;
+                    showToast('❌ नेटवर्क त्रुटि', 4000); }
+            }
+
+            async function githubPull() {
+                const token = githubToken.value.trim(),
+                    repo = githubRepo.value.trim(),
+                    path = githubPath.value.trim() || 'poems.json';
+                if (!token || !repo) { showToast('⚠️ Token और Repo भरें', 3000); return; }
+                const url = `https://api.github.com/repos/${repo}/contents/${path}`;
+                try {
+                    githubStatus.textContent = '⏳ लोड हो रहा...';
+                    const resp = await fetch(url, { headers: { Authorization: `token ${token}` } });
+                    if (!resp.ok) { const e = await resp.json();
+                        githubStatus.textContent = `❌ ${e.message || resp.status}`;
+                        showToast('❌ लोड नहीं हुआ', 4000); return; }
+                    const data = await resp.json();
+                    const poems = JSON.parse(atob(data.content));
+                    if (Array.isArray(poems)) { poemLibrary = poems;
+                        saveLibrary();
+                        renderPoemList();
+                        githubStatus.textContent = `✅ ${poems.length} लोड हुईं`;
+                        showToast('📥 GitHub से लोड किया!'); } else throw new Error('Invalid');
+                } catch (e) { githubStatus.textContent = `❌ ${e.message}`;
+                    showToast('❌ लोड त्रुटि', 4000); }
+            }
+
+            // ---------- Event Listeners ----------
+            analyzeBtn.addEventListener('click', manualAnalyze);
+            autoDetectBtn.addEventListener('click', autoDetect);
+            autoPatternBtn.addEventListener('click', autoPattern);
+            detectMeterBtn.addEventListener('click', detectMeter);
+            poemInput.addEventListener('input', debouncedAutoDetect);
+            poemInput.addEventListener('paste', function() { setTimeout(autoDetect, 150); });
+            clearResultsBtn.addEventListener('click', function() { resultsContainer.innerHTML = ''; });
+            saveBtn.addEventListener('click', saveCurrentPoem);
+
+            // Example load buttons in guide
+            document.querySelectorAll('.example-load-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const type = this.dataset.example;
+                    loadExample(type);
+                });
+            });
+
+            deleteBtn.addEventListener('click', function() {
+                if (currentPoemId === null) return;
+                if (confirm('हटाएं?')) {
+                    poemLibrary.splice(currentPoemId, 1);
+                    saveLibrary();
+                    currentPoemId = null;
+                    titleInput.value = '';
+                    authorInput.value = '';
+                    poemInput.value = '';
+                    deleteBtn.style.display = 'none';
+                    renderPoemList();
+                    showToast('🗑️ हटा दिया');
+                    resultsContainer.innerHTML = '';
+                }
+            });
+
+            toggleDarkBtn.addEventListener('click', function() {
+                document.body.classList.toggle('dark');
+                storage.setItem('dogri_theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+            });
+            if (storage.getItem('dogri_theme') === 'dark') document.body.classList.add('dark');
+
+            githubPushBtn.addEventListener('click', githubPush);
+            githubPullBtn.addEventListener('click', githubPull);
+
+            // ---------- Init ----------
+            restoreDraft();
+            renderPoemList();
+            if (currentPoemId === null) deleteBtn.style.display = 'none';
+
+            if (poemInput.value.trim().length > 0) setTimeout(autoDetect, 500);
+
+            console.log('✅ डोगरी छंद्दर v4.0 (Full Guide) ready!');
+        })();
+    </script>
+</body>
+</html>
